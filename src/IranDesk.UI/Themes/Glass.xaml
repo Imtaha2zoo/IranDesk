@@ -1,0 +1,297 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================= پالت رنگ Glassmorphism ================= -->
+    <Color x:Key="BackdropTopColor">#0B1020</Color>
+    <Color x:Key="BackdropBottomColor">#131A2E</Color>
+    <Color x:Key="AccentBlueColor">#4F8CFF</Color>
+    <Color x:Key="AccentPurpleColor">#8B7CFF</Color>
+    <Color x:Key="TextPrimaryColor">#EAF0FF</Color>
+    <Color x:Key="TextSecondaryColor">#9AA7C7</Color>
+    <Color x:Key="GlassStrokeColor">#2EFFFFFF</Color>
+
+    <LinearGradientBrush x:Key="BackdropBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource BackdropTopColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource BackdropBottomColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource AccentBlueColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource AccentPurpleColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="GlassPanelBrush" Color="#5A18223A"/>
+    <SolidColorBrush x:Key="GlassPanelLightBrush" Color="#401E2743"/>
+    <SolidColorBrush x:Key="GlassStrokeBrush" Color="{StaticResource GlassStrokeColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <!-- برس‌های تک‌رنگ مشتق‌شده از پالت (مهم: هر جا ویژگی از نوع Brush است، باید از این برس‌ها
+         استفاده شود، نه از منابع Color — در نسخه‌های قبل همین موضوع باعث کرش استایل‌ها بود) -->
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlueColor}"/>
+    <SolidColorBrush x:Key="AccentPurpleBrush" Color="{StaticResource AccentPurpleColor}"/>
+    <SolidColorBrush x:Key="BackdropTopBrush" Color="{StaticResource BackdropTopColor}"/>
+    <SolidColorBrush x:Key="BackdropBottomBrush" Color="{StaticResource BackdropBottomColor}"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#2E4F8CFF"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#FF6B7A"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#5FD08A"/>
+
+    <!-- فونت فارسی همراه برنامه + فونت‌های جایگزین سیستم
+         (اگر فونت‌های وزیرمتن در Assets/Fonts نباشند، برنامه با Segoe UI بالا می‌آید) -->
+    <FontFamily x:Key="AppFont">/Assets/Fonts/#Vazirmatn, Segoe UI, Tahoma</FontFamily>
+
+    <!-- سایهٔ نرم پنل‌ها -->
+    <DropShadowEffect x:Key="SoftShadow" BlurRadius="28" ShadowDepth="6" Direction="270" Opacity="0.35" Color="#000000"/>
+    <DropShadowEffect x:Key="GlowShadow" BlurRadius="18" ShadowDepth="0" Opacity="0.55" Color="{StaticResource AccentBlueColor}"/>
+    <DropShadowEffect x:Key="TextShadow" BlurRadius="8" ShadowDepth="1" Direction="270" Opacity="0.6" Color="#000000"/>
+
+    <!-- ================= کارت شیشه‌ای ================= -->
+    <Style x:Key="GlassCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource GlassPanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <Style x:Key="GlassSubCard" TargetType="Border" BasedOn="{StaticResource GlassCard}">
+        <Setter Property="Background" Value="{StaticResource GlassPanelLightBrush}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Effect" Value="{x:Null}"/>
+        <Setter Property="Padding" Value="14"/>
+    </Style>
+
+    <!-- ================= دکمه‌ها ================= -->
+    <Style x:Key="GlassButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource GlassPanelLightBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassStrokeBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="18,9"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{StaticResource HoverBrush}"/>
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="#55FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="#4A35507D"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="12"
+                            Padding="{TemplateBinding Padding}" Effect="{StaticResource GlowShadow}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="Opacity" Value="0.92"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Chrome" Property="Opacity" Value="0.8"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
+        <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+    </Style>
+
+    <Style x:Key="CaptionButton" TargetType="Button" BasedOn="{StaticResource GlassButton}">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <!-- ================= ورودی‌ها ================= -->
+    <Style x:Key="GlassTextBox" TargetType="TextBox">
+        <Setter Property="Background" Value="#3D121A32"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassStrokeBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource AccentBlueBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource AccentPurpleBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                        <Grid>
+                            <ContentPresenter x:Name="Placeholder" Content="{TemplateBinding Tag}"
+                                              HorizontalAlignment="Right" VerticalAlignment="Center"
+                                              Margin="16,0,14,0" RecognizesAccessKey="False">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+                                        <Setter Property="Opacity" Value="0.7"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="#884F8CFF"/>
+                            <Setter TargetName="Chrome" Property="Background" Value="#4A16203B"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GlassPasswordBox" TargetType="PasswordBox" BasedOn="{StaticResource GlassTextBox}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                        <Grid>
+                            <ContentPresenter x:Name="Placeholder" Content="{TemplateBinding Tag}"
+                                              HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16,0,14,0">
+                                <ContentPresenter.Resources>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+                                        <Setter Property="Opacity" Value="0.7"/>
+                                    </Style>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="#884F8CFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ================= متن‌ها ================= -->
+    <Style x:Key="H1Text" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="H2Text" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="BodyText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="SecondaryText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- ================= اسکرول‌بار باریک ================= -->
+    <Style x:Key="SlimScrollBar" TargetType="ScrollBar">
+        <Setter Property="Width" Value="6"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.Thumb>
+                            <Border Background="#55FFFFFF" CornerRadius="3" Margin="1"/>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- توجه: هیچ استایل ضمنی (implicit) برای ScrollViewer تعریف نمی‌شود؛ قالب سراسری قبلی
+         اسکرول TextBox‌ها و ListBox‌ها را می‌شکست و منبع کرش بود. اسکرول‌بار سفارشی
+         (SlimScrollBar) فقط جایی که صریحاً خواسته شود استفاده می‌شود. -->
+
+    <!-- ================= حباب‌های چت ================= -->
+    <Style x:Key="OutgoingBubble" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="CornerRadius" Value="6,18,18,18"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MaxWidth" Value="520"/>
+        
+        <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+    </Style>
+
+    <Style x:Key="IncomingBubble" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource GlassPanelLightBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="18,6,18,18"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MaxWidth" Value="520"/>
+        
+    </Style>
+
+    <!-- ================= کپسول وضعیت اتصال ================= -->
+    <Style x:Key="StatusPill" TargetType="Border">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="Background" Value="#33000000"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GlassStrokeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+</ResourceDictionary>
