@@ -1,0 +1,22 @@
+<Application x:Class="IranDesk.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Glass.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:NullToCollapsedConverter x:Key="NullToCollapsedConverter"
+                xmlns:converters="clr-namespace:IranDesk.UI.Converters"/>
+            <converters:BoolToVisibleConverter x:Key="BoolToVisibleConverter"
+                xmlns:converters="clr-namespace:IranDesk.UI.Converters"/>
+            <converters:BoolToCollapsedConverter x:Key="BoolToCollapsedConverter"
+                xmlns:converters="clr-namespace:IranDesk.UI.Converters"/>
+            <converters:OutgoingAlignmentConverter x:Key="OutgoingAlignmentConverter"
+                xmlns:converters="clr-namespace:IranDesk.UI.Converters"/>
+            <converters:BubbleStyleConverter x:Key="BubbleStyleConverter"
+                xmlns:converters="clr-namespace:IranDesk.UI.Converters"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
