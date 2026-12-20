@@ -1,0 +1,24 @@
+# Build artifacts
+bin/
+obj/
+dist/
+out/
+publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Logs & runtime data
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Inno Setup output
+installers/Output/
